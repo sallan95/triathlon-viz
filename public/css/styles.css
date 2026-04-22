@@ -1,0 +1,124 @@
+/* Base styles */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Search box styling */
+.search-box {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-box .form-control:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
+
+/* Race cards */
+.race-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.race-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.event-list .btn {
+  font-size: 0.8rem;
+}
+
+/* Stats cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-info,
+.card.bg-warning {
+  border: none;
+}
+
+/* Leaderboard */
+#leaderboard {
+  font-size: 0.9rem;
+}
+
+#leaderboard th {
+  white-space: nowrap;
+  background: #f8f9fa;
+}
+
+#leaderboard .sortable:hover {
+  background: #e9ecef;
+}
+
+.result-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.result-row:hover {
+  background-color: #e7f1ff !important;
+}
+
+.result-row.table-primary {
+  background-color: #cfe2ff !important;
+}
+
+/* Charts */
+.card-header {
+  font-weight: 600;
+  background: #f8f9fa;
+}
+
+/* Filter card */
+.card .form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #leaderboard {
+    font-size: 0.8rem;
+  }
+
+  #leaderboard th,
+  #leaderboard td {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+/* Loading states */
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 0.5rem;
+}
+
+/* Navbar */
+.navbar-brand i {
+  margin-right: 0.5rem;
+}
+
+/* Footer */
+footer a {
+  color: inherit;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

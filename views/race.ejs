@@ -1,0 +1,171 @@
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3 mb-1"><%= race.name %></h1>
+    <p class="text-muted mb-0">
+      <i class="bi bi-flag"></i> <%= event.name %>
+      <% if (event.distance) { %>
+        (<%= event.distance %><%= event.unit || '' %>)
+      <% } %>
+      <% if (race.date) { %>
+        <span class="ms-3"><i class="bi bi-calendar"></i> <%= race.date %></span>
+      <% } %>
+      <% if (race.city) { %>
+        <span class="ms-3"><i class="bi bi-geo-alt"></i> <%= race.city %><%= race.state ? ', ' + race.state : '' %></span>
+      <% } %>
+    </p>
+  </div>
+  <a href="/" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back to Search
+  </a>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4" id="statsCards">
+  <div class="col-6 col-md-3">
+    <div class="card bg-primary text-white">
+      <div class="card-body text-center">
+        <div class="h2 mb-0" id="statFinishers">--</div>
+        <small>Finishers</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card bg-success text-white">
+      <div class="card-body text-center">
+        <div class="h2 mb-0" id="statAvgTime">--:--</div>
+        <small>Avg Finish</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card bg-info text-white">
+      <div class="card-body text-center">
+        <div class="h2 mb-0" id="statMale">--</div>
+        <small>Male</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card bg-warning text-dark">
+      <div class="card-body text-center">
+        <div class="h2 mb-0" id="statFemale">--</div>
+        <small>Female</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label">Search Athlete</label>
+        <input type="text" id="athleteSearch" class="form-control" placeholder="Name...">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Age Group</label>
+        <select id="ageGroupFilter" class="form-select">
+          <option value="all">All Age Groups</option>
+          <option value="Under 20">Under 20</option>
+          <option value="20-24">20-24</option>
+          <option value="25-29">25-29</option>
+          <option value="30-34">30-34</option>
+          <option value="35-39">35-39</option>
+          <option value="40-44">40-44</option>
+          <option value="45-49">45-49</option>
+          <option value="50-54">50-54</option>
+          <option value="55-59">55-59</option>
+          <option value="60-64">60-64</option>
+          <option value="65-69">65-69</option>
+          <option value="70+">70+</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Gender</label>
+        <select id="genderFilter" class="form-select">
+          <option value="all">All</option>
+          <option value="M">Male</option>
+          <option value="F">Female</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button id="applyFilters" class="btn btn-primary w-100">
+          <i class="bi bi-funnel"></i> Apply
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+  <!-- Split Times Chart -->
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <i class="bi bi-bar-chart"></i> Split Time Comparison (Top 20)
+      </div>
+      <div class="card-body">
+        <canvas id="splitChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Position Timeline -->
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <i class="bi bi-graph-up"></i> Position Timeline (Top 10)
+      </div>
+      <div class="card-body">
+        <canvas id="positionChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaderboard -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span><i class="bi bi-list-ol"></i> Leaderboard</span>
+    <span class="badge bg-secondary" id="resultCount">--</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped mb-0" id="leaderboard">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="sortable" data-sort="place">Place</th>
+            <th class="sortable" data-sort="name">Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th class="sortable" data-sort="swim">Swim</th>
+            <th>T1</th>
+            <th class="sortable" data-sort="bike">Bike</th>
+            <th>T2</th>
+            <th class="sortable" data-sort="run">Run</th>
+            <th class="sortable" data-sort="total">Total</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr>
+            <td colspan="10" class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden data for JS -->
+<script>
+  window.raceConfig = {
+    raceId: '<%= race.id %>',
+    eventId: '<%= event.id %>'
+  };
+</script>
